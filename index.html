@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Os produtos que aparecem nos vídeos do Conserto em Casa, organizados por vídeo, com links para Shopee e Mercado Livre." />
+    <link rel="icon" href="data:," />
+    <title>Produtos dos vídeos — Conserto em Casa</title>
+    <style>
+      :root {
+        --navy: #0A2463;
+        --navy-dark: #06173F;
+        --navy-deep: #04102C;
+        --orange: #FF6D00;
+        --orange-dark: #E65100;
+        --yellow: #FFC400;
+        --yellow-dark: #F5B800;
+        --bg: #F4F6FB;
+        --card: #FFFFFF;
+        --ink: #16213A;
+        --ink-soft: #4A5878;
+        --line: #DFE5F2;
+        --chip-bg: #FFFFFF;
+        --chip-ink: #0A2463;
+        --notice-bg: #FFF6DE;
+        --notice-ink: #5C4300;
+        --notice-line: #FFC400;
+        --shadow: 0 2px 10px rgba(10, 36, 99, 0.08), 0 10px 28px rgba(10, 36, 99, 0.06);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0A1128;
+          --card: #14224D;
+          --ink: #EDF1FA;
+          --ink-soft: #A9B6D6;
+          --line: #26356B;
+          --chip-bg: #14224D;
+          --chip-ink: #C9D5F5;
+          --notice-bg: #2A2105;
+          --notice-ink: #FFE9A8;
+          --notice-line: #FFC400;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      a { color: inherit; }
+
+      /* ---------- Header ---------- */
+      .site-header {
+        background: linear-gradient(160deg, var(--navy) 0%, var(--navy-dark) 62%, var(--navy-deep) 100%);
+        color: #FFFFFF;
+        padding: 34px 20px 30px;
+        text-align: center;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #FFFFFF;
+      }
+      .brand svg { flex: 0 0 auto; }
+      .brand .dot { color: var(--orange); }
+      .site-header h1 {
+        margin: 12px 0 10px;
+        font-size: clamp(2rem, 8.5vw, 3rem);
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+      .site-header h1 .accent { color: var(--yellow); }
+      .site-header .subtitle {
+        margin: 0 auto;
+        max-width: 34rem;
+        font-size: 1.02rem;
+        color: #C9D5F5;
+      }
+
+      /* ---------- Transparency strip ---------- */
+      .notice {
+        background: var(--notice-bg);
+        color: var(--notice-ink);
+        border-bottom: 3px solid var(--notice-line);
+        padding: 13px 20px;
+        text-align: center;
+        font-size: 0.94rem;
+      }
+      .notice strong { font-weight: 700; }
+
+      /* ---------- Sticky chip nav ---------- */
+      .chip-nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: 10px 0;
+      }
+      .chip-nav .track {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 2px 16px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .chip-nav .track::-webkit-scrollbar { display: none; }
+      .chip {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: var(--chip-bg);
+        color: var(--chip-ink);
+        border: 1.5px solid var(--line);
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .chip.active {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        .chip.active { background: var(--orange); border-color: var(--orange); color: #FFFFFF; }
+      }
+
+      /* ---------- Layout ---------- */
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 8px 16px 8px;
+      }
+      section { scroll-margin-top: 76px; padding: 26px 0 6px; }
+      .section-head { margin-bottom: 16px; }
+      .section-head h2 {
+        margin: 0;
+        font-size: 1.55rem;
+        font-weight: 800;
+        color: var(--navy);
+        letter-spacing: -0.01em;
+      }
+      @media (prefers-color-scheme: dark) {
+        .section-head h2 { color: #FFFFFF; }
+      }
+      .section-head h2 .num {
+        color: var(--orange);
+        margin-right: 8px;
+      }
+      .section-sub {
+        margin: 4px 0 0;
+        font-size: 1.02rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+      .video-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .video-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 40px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--navy);
+        color: #FFFFFF;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .video-link svg { flex: 0 0 auto; }
+      .video-link:active { background: var(--navy-dark); }
+
+      /* ---------- Product cards ---------- */
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      @media (min-width: 640px) {
+        .cards { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (min-width: 980px) {
+        .cards { grid-template-columns: repeat(3, 1fr); }
+      }
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .role {
+        align-self: flex-start;
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .role.main { background: var(--orange); color: #FFFFFF; }
+      .role.extra {
+        background: rgba(10, 36, 99, 0.09);
+        color: var(--navy);
+      }
+      @media (prefers-color-scheme: dark) {
+        .role.extra { background: rgba(255, 196, 0, 0.16); color: var(--yellow); }
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 1.12rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .card p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--ink-soft);
+        flex: 1 1 auto;
+      }
+      .store-btns {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin-top: 8px;
+      }
+      @media (min-width: 420px) {
+        .store-btns.two { flex-direction: row; }
+        .store-btns.two .btn { flex: 1 1 0; }
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 50px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+        text-align: center;
+      }
+      .btn svg { flex: 0 0 auto; }
+      .btn-shopee { background: var(--orange); color: #FFFFFF; }
+      .btn-shopee:active { background: var(--orange-dark); }
+      .btn-ml { background: var(--yellow); color: #1A1A1A; }
+      .btn-ml:active { background: var(--yellow-dark); }
+
+      /* ---------- Footer ---------- */
+      footer {
+        margin-top: 40px;
+        background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+        color: #C9D5F5;
+        padding: 30px 20px 36px;
+        text-align: center;
+      }
+      footer .f-brand {
+        font-size: 1.05rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #FFFFFF;
+        margin: 0 0 14px;
+      }
+      footer .f-notice {
+        max-width: 36rem;
+        margin: 0 auto 12px;
+        font-size: 0.94rem;
+        color: #FFFFFF;
+      }
+      footer .f-note {
+        max-width: 36rem;
+        margin: 0 auto 20px;
+        font-size: 0.88rem;
+      }
+      .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      .social-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+      }
+      .social-links a.ig { background: var(--orange); border-color: var(--orange); }
+      .social-links a.yt { background: var(--yellow); border-color: var(--yellow); color: #1A1A1A; }
+    </style>
+  </head>
+  <body>
+
+    <header class="site-header">
+      <span class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 11.2 12 4l9 7.2" stroke="#FFC400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14.9 12.6a3.1 3.1 0 0 1-4.1 3.9L7 20.3a1.85 1.85 0 0 1-2.6-2.6l3.8-3.8a3.1 3.1 0 0 1 3.9-4.1l-1.9 1.9 1.5 1.5 1.9-1.9c.5.3 1 .7 1.3 1.3Z" fill="#FF6D00"/>
+        </svg>
+        Conserto<span class="dot"> em </span>Casa
+      </span>
+      <h1>Produtos dos <span class="accent">vídeos</span></h1>
+      <p class="subtitle">Achou o produto num vídeo nosso? Ele está aqui, organizado por vídeo — é só tocar e comprar na loja que você prefere.</p>
+    </header>
+
+    <div class="notice" role="note">
+      <strong>Transparência:</strong> os links desta página são de afiliado — posso receber comissão pelas compras, sem custo extra para você.
+    </div>
+
+    <nav class="chip-nav" aria-label="Ir para a seção do vídeo">
+      <div class="track">
+        <a class="chip" href="#goteira">Goteira</a>
+        <a class="chip" href="#espelho">Espelho</a>
+        <a class="chip" href="#pintura">Pintura</a>
+        <a class="chip" href="#tato">Tato</a>
+        <a class="chip" href="#cvt">CVT nº 1</a>
+        <a class="chip" href="#sistemas">Sistemas EP 01</a>
+        <a class="chip" href="#calor">Calor Ep. 1</a>
+        <a class="chip" href="#casa-fresca">Casa Fresca</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+
+      <!-- 1. Goteira -->
+      <section id="goteira">
+        <div class="section-head">
+          <h2><span class="num">1</span>Goteira</h2>
+          <p class="section-sub">Goteira sem trocar o telhado</p>
+          <div class="video-links">
+            <a class="video-link" href="https://www.instagram.com/reel/DhYjKF1hAk8/" target="_blank" rel="noopener">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="#FFC400"/></svg>
+              Ver o vídeo no Instagram
+            </a>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="role main">Produto do vídeo</span>
+            <h3>Manta asfáltica adesiva aluminizada</h3>
+            <p>O reparo da goteira na emenda e no parafuso da telha.</p>
+            <div class="store-btns two">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/6fjujf8OBb" target="_blank" rel="noopener sponsored">Shopee</a>
+              <a class="btn btn-ml" href="https://meli.la/1rZS1M7" target="_blank" rel="noopener sponsored">Mercado Livre</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="role extra">Complemento</span>
+            <h3>Selante PU de construção</h3>
+            <p>Para emendas e parafusos — o vilão escondido da goteira.</p>
+            <div class="store-btns">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/9V469DaATA" target="_blank" rel="noopener sponsored">Shopee</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="role extra">Complemento</span>
+            <h3>Fita aluminizada veda-tudo (kit 3 rolos)</h3>
+            <p>Para reparos menores no mesmo telhado.</p>
+            <div class="store-btns">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/BWR2JU2Pj" target="_blank" rel="noopener sponsored">Shopee</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Espelho -->
+      <section id="espelho">
+        <div class="section-head">
+          <h2><span class="num">2</span>Espelho</h2>
+          <p class="section-sub">Espelho manchado tem jeito</p>
+          <div class="video-links">
+            <a class="video-link" href="https://www.instagram.com/reel/DhYjpKtPHaB/" target="_blank" rel="noopener">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="#FFC400"/></svg>
+              Ver o vídeo no Instagram
+            </a>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="role main">Produto do vídeo</span>
+            <h3>Película insulfilm prata espelhada</h3>
+            <p>Cobre a mancha de oxidação das bordas e devolve o reflexo.</p>
+            <div class="store-btns two">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/BWQzm9raT" target="_blank" rel="noopener sponsored">Shopee</a>
+              <a class="btn btn-ml" href="https://meli.la/11kCeqh" target="_blank" rel="noopener sponsored">Mercado Livre</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="role extra">Complemento</span>
+            <h3>Kit de aplicação de insulfilm (espátula + borrifador)</h3>
+            <p>O antídoto do erro nº 1 do vídeo: a bolha.</p>
+            <div class="store-btns">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/1W1ocYPTDK" target="_blank" rel="noopener sponsored">Shopee</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Pintura -->
+      <section id="pintura">
+        <div class="section-head">
+          <h2><span class="num">3</span>Pintura</h2>
+          <p class="section-sub">Série “O que o pintor não te conta” — Eps. 1, 2 e 3</p>
+          <div class="video-links">
+            <a class="video-link" href="https://www.instagram.com/reel/DhWJ-uFiqN_/" target="_blank" rel="noopener">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="#FFC400"/></svg>
+              Ep. 1 no Instagram
+            </a>
+            <a class="video-link" href="https://www.instagram.com/reel/DhX9qbqzN5C/" target="_blank" rel="noopener">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="#FFC400"/></svg>
+              Ep. 2 no Instagram
+            </a>
+            <a class="video-link" href="https://www.instagram.com/reel/DhYYpCduTaJ/" target="_blank" rel="noopener">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="#FFC400"/></svg>
+              Ep. 3 no Instagram
+            </a>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="role main">Produto dos 3 episódios</span>
+            <h3>Kit de pintura completo</h3>
+            <p>Rolo anti-respingo, bandeja com grade e o essencial para pintar sem sofrimento.</p>
+            <div class="store-btns two">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/qm7n5DlFk" target="_blank" rel="noopener sponsored">Shopee</a>
+              <a class="btn btn-ml" href="https://meli.la/2AXqUkF" target="_blank" rel="noopener sponsored">Mercado Livre</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="role extra">Ep. 2 · erro nº 1</span>
+            <h3>Selador acrílico Coral 3,6L</h3>
+            <p>Pular o selador é o erro nº 1 ao pintar parede — é ele que segura a tinta.</p>
+            <div class="store-btns">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/50bgmrBOFh" target="_blank" rel="noopener sponsored">Shopee</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="role extra">Eps. 1 e 2</span>
+            <h3>Fita crepe larga 48mm</h3>
+            <p>Do truque do rodapé (antes de pintar!) ao erro nº 5 do Ep. 2.</p>
+            <div class="store-btns">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/50bgn2xfvV" target="_blank" rel="noopener sponsored">Shopee</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Tato -->
+      <section id="tato">
+        <div class="section-head">
+          <h2><span class="num">4</span>Tato</h2>
+          <p class="section-sub">Piloto do Tato, o mestre da construção</p>
+          <div class="video-links">
+            <a class="video-link" href="https://www.instagram.com/reel/DhYGLqsPwKK/" target="_blank" rel="noopener">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="#FFC400"/></svg>
+              Ver o vídeo no Instagram
+            </a>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="role main">Produto do vídeo</span>
+            <h3>Kit 5 trinchas de recorte</h3>
+            <p>Do truque 1 do episódio: o recorte com o pincel vem ANTES do rolo.</p>
+            <div class="store-btns">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/8VBYxKndsD" target="_blank" rel="noopener sponsored">Shopee</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="role extra">Complemento</span>
+            <h3>Kit de pintura completo</h3>
+            <p>A série é a mesma: o kit que acompanha todos os episódios de pintura.</p>
+            <div class="store-btns">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/qm7n5DlFk" target="_blank" rel="noopener sponsored">Shopee</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. CVT nº 1 -->
+      <section id="cvt">
+        <div class="section-head">
+          <h2><span class="num">5</span>CVT nº 1</h2>
+          <p class="section-sub">A caixa que evita a falta</p>
+          <div class="video-links">
+            <a class="video-link" href="https://www.instagram.com/reel/DhYIM9KTIEM/" target="_blank" rel="noopener">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="#FFC400"/></svg>
+              Ver o vídeo no Instagram
+            </a>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="role main">Produto do vídeo</span>
+            <h3>Kit nivelador de piso (clipes + cunhas)</h3>
+            <p>O kit de quem assenta o piso da conta do vídeo.</p>
+            <div class="store-btns two">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/8VBYx4KuLG" target="_blank" rel="noopener sponsored">Shopee</a>
+              <a class="btn btn-ml" href="https://meli.la/25phnXB" target="_blank" rel="noopener sponsored">Mercado Livre</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="role extra">Complemento</span>
+            <h3>Argamassa colante AC3 20kg</h3>
+            <p>A argamassa certa para o assentamento do porcelanato.</p>
+            <div class="store-btns two">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/8VBYx8fhdH" target="_blank" rel="noopener sponsored">Shopee</a>
+              <a class="btn btn-ml" href="https://meli.la/1w8iGTn" target="_blank" rel="noopener sponsored">Mercado Livre</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="role extra">Complemento</span>
+            <h3>Rejunte acrílico 1kg</h3>
+            <p>O acabamento do piso assentado.</p>
+            <div class="store-btns">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/4B2ZnDzO5U" target="_blank" rel="noopener sponsored">Shopee</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. Sistemas EP 01 -->
+      <section id="sistemas">
+        <div class="section-head">
+          <h2><span class="num">6</span>Sistemas EP 01</h2>
+          <p class="section-sub">3 jeitos de levantar uma casa</p>
+          <div class="video-links">
+            <a class="video-link" href="https://www.instagram.com/reel/DhYM383vLSi/" target="_blank" rel="noopener">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="#FFC400"/></svg>
+              Ver o vídeo no Instagram
+            </a>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="role main">Produto do vídeo</span>
+            <h3>Kit de ferramentas de assentamento</h3>
+            <p>Colher, prumo, esquadro, nível, desempenadeira e espátula.</p>
+            <div class="store-btns two">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/4LLzxZqMjS" target="_blank" rel="noopener sponsored">Shopee</a>
+              <a class="btn btn-ml" href="https://meli.la/11z8hwt" target="_blank" rel="noopener sponsored">Mercado Livre</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="role extra">Complemento</span>
+            <h3>Nível a laser verde 12 linhas</h3>
+            <p>O passo seguinte de quem vai assentar: prumo e nível sem esforço.</p>
+            <div class="store-btns">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/5qAnmpSB5E" target="_blank" rel="noopener sponsored">Shopee</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="role extra">Complemento</span>
+            <h3>Trena a laser 40m</h3>
+            <p>Medir o ambiente inteiro em segundos, sem ajuda.</p>
+            <div class="store-btns">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/7oIhJzKZz2" target="_blank" rel="noopener sponsored">Shopee</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. Calor Ep. 1 -->
+      <section id="calor">
+        <div class="section-head">
+          <h2><span class="num">7</span>Calor Ep. 1</h2>
+          <p class="section-sub">3 truques pra casa parar de fritar</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="role main">Produto do vídeo</span>
+            <h3>Manta térmica aluminizada para subcobertura 50m²</h3>
+            <p>A barreira que corta o calor que desce pelo telhado. Vai SOB a telha — não confundir com a manta asfáltica da Goteira.</p>
+            <div class="store-btns two">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/4fyqOCrXMo" target="_blank" rel="noopener sponsored">Shopee</a>
+              <a class="btn btn-ml" href="https://meli.la/2TrSkMq" target="_blank" rel="noopener sponsored">Mercado Livre</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="role extra">Complemento</span>
+            <h3>Exaustor eólico para telhado (kit 2× 30cm)</h3>
+            <p>Do truque 2 do episódio: a ventilação do forro.</p>
+            <div class="store-btns">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/30qcPaQVKJ" target="_blank" rel="noopener sponsored">Shopee</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8. Casa Fresca (V1) -->
+      <section id="casa-fresca">
+        <div class="section-head">
+          <h2><span class="num">8</span>Casa Fresca (V1)</h2>
+          <p class="section-sub">Telhado duplo: 45° fora, 24° dentro — sem ar-condicionado</p>
+          <div class="video-links">
+            <a class="video-link" href="https://www.instagram.com/reel/18003140058054241/" target="_blank" rel="noopener">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2Z" fill="#FFC400"/></svg>
+              Ver o vídeo no Instagram
+            </a>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="role main">Produto do vídeo</span>
+            <h3>Manta térmica aluminizada para subcobertura 50m²</h3>
+            <p>É ela que reflete o calor sob a telha, junto com o vão ventilado do telhado duplo.</p>
+            <div class="store-btns two">
+              <a class="btn btn-shopee" href="https://s.shopee.com.br/4fyqOCrXMo" target="_blank" rel="noopener sponsored">Shopee</a>
+              <a class="btn btn-ml" href="https://meli.la/2TrSkMq" target="_blank" rel="noopener sponsored">Mercado Livre</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <p class="f-brand">Conserto em Casa</p>
+      <p class="f-notice"><strong>Transparência:</strong> os links desta página são de afiliado — posso receber comissão pelas compras, sem custo extra para você.</p>
+      <p class="f-note">Preços e disponibilidade são os da loja no momento da compra e podem mudar sem aviso.</p>
+      <div class="social-links">
+        <a class="ig" href="https://www.instagram.com/digitalemcenaofc/" target="_blank" rel="noopener">Instagram</a>
+        <a class="yt" href="https://www.youtube.com/@ConsertoEmCasaBR" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+        var map = {};
+        chips.forEach(function (c) { map[c.getAttribute('href').slice(1)] = c; });
+        if (!('IntersectionObserver' in window)) return;
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              chips.forEach(function (c) { c.classList.remove('active'); });
+              var chip = map[e.target.id];
+              if (chip) {
+                chip.classList.add('active');
+                chip.scrollIntoView({ block: 'nearest', inline: 'center' });
+              }
+            }
+          });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        document.querySelectorAll('main section[id]').forEach(function (s) { obs.observe(s); });
+      })();
+    </script>
+  </body>
+</html>
